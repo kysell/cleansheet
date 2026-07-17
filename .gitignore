@@ -9,3 +9,6 @@ frontend/dist/
 .env
 .env.*
 !.env.example
+*_cleaned.csv
+*_cleaned.xlsx
+*_cleaning_report.csv
