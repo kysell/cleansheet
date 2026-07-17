@@ -24,7 +24,7 @@ export function DataPreview({ analysis }: DataPreviewProps) {
       <div className="card-header">
         <div>
           <p className="section-kicker">Data Preview</p>
-          <h2 id="preview-heading">Data Preview</h2>
+          <h2 id="preview-heading">Original Data Preview</h2>
         </div>
       </div>
 

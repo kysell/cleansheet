@@ -282,6 +282,12 @@ table {
   min-width: 460px;
 }
 
+.table-shell {
+  overflow-x: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+}
+
 th,
 td {
   padding: 0.8rem 0.9rem;
@@ -299,6 +305,92 @@ th {
   background: #fff7ed;
   color: #c2410c;
   font-style: italic;
+}
+
+.metric-grid {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 1rem 0 1.25rem;
+}
+
+.metric-card {
+  background: #f8faff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metric-label {
+  color: #64748b;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.summary-pill {
+  padding: 0.6rem 0.9rem;
+  border-radius: 999px;
+  background: #eef2ff;
+  color: #3f4db8;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.change-section {
+  margin: 1rem 0 1.25rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  background: #f8faff;
+}
+
+.change-section h3 {
+  margin: 0 0 0.6rem;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.change-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.change-item {
+  padding: 0.45rem 0.7rem;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.checklist {
+  display: grid;
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: #334155;
 }
 
 @media (max-width: 900px) {
@@ -324,8 +416,10 @@ th {
     border-radius: 18px;
   }
 
-  .card-header {
+  .card-header,
+  .section-header {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .button-row {
@@ -336,7 +430,8 @@ th {
     flex: 1;
   }
 
-  .summary-grid {
+  .summary-grid,
+  .metric-grid {
     grid-template-columns: 1fr;
   }
 }
