@@ -134,7 +134,10 @@ def parse_options(raw_options: str) -> CleaningOptions:
         raise ValueError("Invalid options JSON.") from exc
 
 
-def clean_file(upload_file: UploadFile, options: CleaningOptions) -> dict[str, Any]:
+def clean_file_with_frame(
+    upload_file: UploadFile,
+    options: CleaningOptions,
+) -> tuple[dict[str, Any], pd.DataFrame]:
     if upload_file.filename is None:
         raise ValueError("File name is required.")
 
@@ -282,7 +285,7 @@ def clean_file(upload_file: UploadFile, options: CleaningOptions) -> dict[str, A
                 if not _is_empty_value(value) and not _is_email(value)
             )
 
-    return {
+    result = {
         "filename": upload_file.filename,
         "columns": original_columns,
         "rowsBefore": rows_before,
@@ -292,3 +295,9 @@ def clean_file(upload_file: UploadFile, options: CleaningOptions) -> dict[str, A
         "invalidEmailCountAfter": invalid_email_count_after,
         "warnings": [],
     }
+    return result, frame.reset_index(drop=True)
+
+
+def clean_file(upload_file: UploadFile, options: CleaningOptions) -> dict[str, Any]:
+    result, _ = clean_file_with_frame(upload_file, options)
+    return result

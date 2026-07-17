@@ -6,7 +6,13 @@ import { DataPreview } from './components/DataPreview'
 import { FileUpload } from './components/FileUpload'
 import { Header } from './components/Header'
 import { IssueBreakdown } from './components/IssueBreakdown'
-import { analyzeFile, previewCleaning } from './services/api'
+import {
+  analyzeFile,
+  downloadCleanedFile,
+  downloadCleaningReport,
+  previewCleaning,
+} from './services/api'
+import type { FileDownload } from './services/api'
 import type { AnalysisResponse } from './types/analysis'
 import type { CleaningOptions, CleaningPreviewResponse } from './types/cleaning'
 
@@ -49,6 +55,19 @@ function App() {
     removeFullyEmptyRows: true,
   })
   const [cleaningPreview, setCleaningPreview] = useState<CleaningPreviewResponse | null>(null)
+  const [isDownloadingCleaned, setIsDownloadingCleaned] = useState(false)
+  const [isDownloadingReport, setIsDownloadingReport] = useState(false)
+
+  const triggerDownload = ({ blob, filename }: FileDownload) => {
+    const objectUrl = URL.createObjectURL(blob)
+    const link = document.createElement('a')
+    link.href = objectUrl
+    link.download = filename
+    document.body.appendChild(link)
+    link.click()
+    link.remove()
+    URL.revokeObjectURL(objectUrl)
+  }
 
   const handleFileSelection = (file: File | null) => {
     setSelectedFile(file)
@@ -109,6 +128,42 @@ function App() {
     }
   }
 
+  const handleDownloadCleaned = async () => {
+    if (!selectedFile) {
+      setError('Please choose a file to clean.')
+      return
+    }
+
+    setIsDownloadingCleaned(true)
+    setError(null)
+
+    try {
+      triggerDownload(await downloadCleanedFile(selectedFile, cleaningOptions))
+    } catch (downloadError) {
+      setError(downloadError instanceof Error ? downloadError.message : 'The cleaned file could not be downloaded.')
+    } finally {
+      setIsDownloadingCleaned(false)
+    }
+  }
+
+  const handleDownloadReport = async () => {
+    if (!selectedFile) {
+      setError('Please choose a file to clean.')
+      return
+    }
+
+    setIsDownloadingReport(true)
+    setError(null)
+
+    try {
+      triggerDownload(await downloadCleaningReport(selectedFile, cleaningOptions))
+    } catch (downloadError) {
+      setError(downloadError instanceof Error ? downloadError.message : 'The cleaning report could not be downloaded.')
+    } finally {
+      setIsDownloadingReport(false)
+    }
+  }
+
   const resetState = () => {
     setSelectedFile(null)
     setError(null)
@@ -116,6 +171,8 @@ function App() {
     setIsDragging(false)
     setAnalysis(null)
     setCleaningPreview(null)
+    setIsDownloadingCleaned(false)
+    setIsDownloadingReport(false)
   }
 
   return (
@@ -148,7 +205,16 @@ function App() {
               onPreview={handlePreviewCleaning}
               isLoading={isLoading}
             />
-            {cleaningPreview ? <CleaningPreview preview={cleaningPreview} /> : null}
+            {error ? <p className="error-text" role="alert">{error}</p> : null}
+            {cleaningPreview ? (
+              <CleaningPreview
+                preview={cleaningPreview}
+                onDownloadCleaned={handleDownloadCleaned}
+                onDownloadReport={handleDownloadReport}
+                isDownloadingCleaned={isDownloadingCleaned}
+                isDownloadingReport={isDownloadingReport}
+              />
+            ) : null}
           </>
         )}
       </main>

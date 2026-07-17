@@ -2,13 +2,23 @@ import type { CleaningPreviewResponse } from '../types/cleaning'
 
 interface CleaningPreviewProps {
   preview: CleaningPreviewResponse
+  onDownloadCleaned: () => void
+  onDownloadReport: () => void
+  isDownloadingCleaned: boolean
+  isDownloadingReport: boolean
 }
 
 function formatChangeLabel(count: number, singular: string, plural: string) {
   return count === 1 ? `1 ${singular}` : `${count} ${plural}`
 }
 
-export function CleaningPreview({ preview }: CleaningPreviewProps) {
+export function CleaningPreview({
+  preview,
+  onDownloadCleaned,
+  onDownloadReport,
+  isDownloadingCleaned,
+  isDownloadingReport,
+}: CleaningPreviewProps) {
   const duplicatesRemoved =
     preview.changes.exactDuplicateRowsRemoved + preview.changes.normalizedDuplicateRowsRemoved
   const emptyRowsRemoved = preview.changes.fullyEmptyRowsRemoved
@@ -89,6 +99,25 @@ export function CleaningPreview({ preview }: CleaningPreviewProps) {
           </ul>
         </div>
       ) : null}
+
+      <div className="button-row download-actions">
+        <button
+          type="button"
+          className="button"
+          onClick={onDownloadCleaned}
+          disabled={isDownloadingCleaned}
+        >
+          {isDownloadingCleaned ? 'Preparing cleaned file…' : 'Download Cleaned File'}
+        </button>
+        <button
+          type="button"
+          className="button button-secondary"
+          onClick={onDownloadReport}
+          disabled={isDownloadingReport}
+        >
+          {isDownloadingReport ? 'Preparing report…' : 'Download Cleaning Report'}
+        </button>
+      </div>
 
       <div className="table-shell">
         <table className="data-table">

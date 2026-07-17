@@ -169,6 +169,10 @@ label:focus-visible {
   flex-wrap: wrap;
 }
 
+.download-actions {
+  margin-bottom: 1.25rem;
+}
+
 input[type='file'] {
   display: none;
 }
